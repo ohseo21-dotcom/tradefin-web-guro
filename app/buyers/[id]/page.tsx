@@ -48,6 +48,10 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className="space-y-8">
+      <Link href="/" className="-mb-4 inline-flex min-h-11 items-center text-base text-accent underline-offset-2 hover:underline">
+        ← 홈으로
+      </Link>
+
       <PageHeader title={b.name} asof="2026-09-30 · (가상) 합성 데이터" line={`${b.id} · ${b.countryKo} · ${b.region}`} />
 
       <dl className="grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -75,7 +79,7 @@ export default async function Page({ params }: Props) {
         <p className="text-sm text-muted">이 신호들은 확인해 볼 이유이지, 연체의 원인이라는 뜻은 아닙니다.</p>
       </section>
 
-      <section aria-labelledby="reviews" className="space-y-3">
+      <section id="review-form" aria-labelledby="reviews" className="scroll-mt-4 space-y-3">
         <h2 id="reviews" className="text-lg font-semibold text-ink">
           확인 기록
         </h2>

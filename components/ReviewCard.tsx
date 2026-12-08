@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 // 확인 기록 카드 한 장 — 상태 배지 · 메모 · 작성자 · 시간(시각 글자는 서버에서 kst()로 만들어 넘긴다).
-// buyer를 주면 맨 위에 바이어 링크(첫 화면 '최근 확인 기록')를 보인다.
+// buyer를 주면(첫 화면 '최근 확인 기록') 카드 전체가 그 바이어 상세 쪽의 확인 기록 구역으로 가는 링크가 된다.
 export default function ReviewCard({
   status,
   statusClass,
@@ -17,15 +17,12 @@ export default function ReviewCard({
   time: string;
   buyer?: { id: string; name: string };
 }) {
-  return (
-    <li className="space-y-2 rounded-lg border border-line bg-bg p-3">
+  const body = (
+    <div className="min-w-0 flex-1 space-y-2">
       {buyer ? (
-        <Link
-          href={`/buyers/${buyer.id}`}
-          className="flex min-h-11 items-center text-base font-semibold text-accent underline-offset-2 hover:underline"
-        >
+        <p className="text-base font-semibold text-accent">
           {buyer.id} · {buyer.name}
-        </Link>
+        </p>
       ) : null}
       <div>
         <span className={`inline-flex items-center rounded border px-2 py-0.5 text-aux font-semibold ${statusClass}`}>
@@ -36,6 +33,35 @@ export default function ReviewCard({
       <p className="text-aux text-muted">
         {reviewer} · <span className="num">{time}</span>
       </p>
+    </div>
+  );
+
+  if (!buyer) {
+    return <li className="rounded-lg border border-line bg-bg p-3">{body}</li>;
+  }
+
+  return (
+    <li>
+      <Link
+        href={`/buyers/${buyer.id}#review-form`}
+        aria-label={`${buyer.id} · ${buyer.name} 확인 기록 보기`}
+        className="flex min-h-11 items-center gap-3 rounded-lg border border-line bg-bg p-3 hover:bg-surface active:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
+      >
+        {body}
+        {/* 누를 수 있는 카드라는 표시 — 선 아이콘(>) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="size-5 shrink-0 text-muted"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </Link>
     </li>
   );
 }
