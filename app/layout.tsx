@@ -3,9 +3,25 @@ import type { ReactNode } from "react";
 import SiteNav from "@/components/SiteNav";
 import "./globals.css";
 
+const SITE_NAME = "한빛정밀 바이어 관리";
+const SITE_DESCRIPTION = "바이어 미수금과 확인 기록을 한눈에 보는 사내 도구 (가상 데이터)";
+
 export const metadata: Metadata = {
-  title: { default: "한빛정밀 바이어 관리", template: "%s · 한빛정밀 바이어 관리" },
-  description: "(가상) 한빛정밀(주)의 합성 데이터로 만드는 사내 웹앱 — 4–6일차 실습",
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  // 링크를 공유할 때 미리보기(메신저 · SNS)에 쓰이는 제목 · 설명
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {
