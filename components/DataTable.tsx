@@ -53,11 +53,11 @@ export default function DataTable({
         {rows.map((row, i) => (
           <li key={i} className="rounded-lg border border-line bg-bg p-3">
             {first ? <div className="font-semibold text-ink">{row[first.key]}</div> : null}
-            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+            <dl className="mt-2 grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-1">
               {rest.map((c) => (
                 <div key={c.key} className="contents">
-                  <dt className="text-muted">{c.label}</dt>
-                  <dd className={`text-ink ${c.align === "right" ? "num text-right" : ""}`}>{row[c.key]}</dd>
+                  <dt className="text-aux text-muted">{c.label}</dt>
+                  <dd className={`text-base text-ink ${c.align === "right" ? "num text-right" : ""}`}>{row[c.key]}</dd>
                 </div>
               ))}
             </dl>

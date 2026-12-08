@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import GradeBadge from "@/components/GradeBadge";
 import PageHeader from "@/components/PageHeader";
 import { getBuyer } from "@/lib/buyers";
+import ReviewCard from "@/components/ReviewCard";
 import ReviewForm from "@/components/ReviewForm";
+import { COPY } from "@/lib/copy";
 import { int, kst, pct, usd } from "@/lib/format";
 import { getReviews, statusClass } from "@/lib/reviews";
 
@@ -81,19 +83,18 @@ export default async function Page({ params }: Props) {
         {reviews.length > 0 ? (
           <ul className="space-y-2">
             {reviews.map((r) => (
-              <li key={r.id} className="space-y-1 rounded-lg border border-line bg-bg p-3">
-                <span className={`inline-flex items-center rounded border px-1.5 text-sm font-semibold ${statusClass(r.status)}`}>
-                  {r.status}
-                </span>
-                <p className="whitespace-pre-line text-ink">{r.memo}</p>
-                <p className="num text-xs text-muted">
-                  {r.reviewer} · {kst(r.createdAt)}
-                </p>
-              </li>
+              <ReviewCard
+                key={r.id}
+                status={r.status}
+                statusClass={statusClass(r.status)}
+                memo={r.memo}
+                reviewer={r.reviewer}
+                time={kst(r.createdAt)}
+              />
             ))}
           </ul>
         ) : (
-          <p className="text-muted">아직 확인 기록이 없습니다</p>
+          <p className="text-base text-muted">{COPY.review.empty}</p>
         )}
       </section>
 

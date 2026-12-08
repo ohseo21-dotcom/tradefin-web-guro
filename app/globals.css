@@ -14,6 +14,17 @@
   --color-grade-b: #a15c00;
   --color-grade-c: #b42318;
 
+  /* 상태 색(연한 바탕 + 진한 글자) — 대비: 노랑 6.70 · 초록 6.28 · 빨강(grade-c 글자) 5.75 */
+  --color-caution-bg: #fdf3d7;
+  --color-caution: #7a4b00;
+  --color-ok-bg: #e6f4ea;
+  --color-ok: #166534;
+  --color-danger-bg: #fdecea;
+
+  /* 보조 정보 글자(13px) — 클래스 text-aux */
+  --text-aux: 0.8125rem;
+  --text-aux--line-height: 1.25rem;
+
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 

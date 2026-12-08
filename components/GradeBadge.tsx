@@ -3,7 +3,7 @@ const STYLE: Record<string, string> = {
   S: "border-grade-s text-grade-s",
   A: "border-grade-a text-grade-a",
   B: "border-grade-b text-grade-b",
-  C: "border-grade-c bg-grade-c text-white",
+  C: "border-grade-c bg-danger-bg text-grade-c",
 };
 
 export default function GradeBadge({ grade }: { grade: string }) {
