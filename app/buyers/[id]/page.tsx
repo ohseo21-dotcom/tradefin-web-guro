@@ -5,9 +5,7 @@ import { notFound } from "next/navigation";
 import GradeBadge from "@/components/GradeBadge";
 import PageHeader from "@/components/PageHeader";
 import { getBuyer } from "@/lib/buyers";
-import ReviewCard from "@/components/ReviewCard";
-import ReviewForm from "@/components/ReviewForm";
-import { COPY } from "@/lib/copy";
+import ReviewSection from "@/components/ReviewSection";
 import { int, kst, pct, usd } from "@/lib/format";
 import { getReviews, statusClass } from "@/lib/reviews";
 
@@ -83,23 +81,21 @@ export default async function Page({ params }: Props) {
         <h2 id="reviews" className="text-lg font-semibold text-ink">
           확인 기록
         </h2>
-        <ReviewForm buyerId={b.id} />
-        {reviews.length > 0 ? (
-          <ul className="space-y-2">
-            {reviews.map((r) => (
-              <ReviewCard
-                key={r.id}
-                status={r.status}
-                statusClass={statusClass(r.status)}
-                memo={r.memo}
-                reviewer={r.reviewer}
-                time={kst(r.createdAt)}
-              />
-            ))}
-          </ul>
-        ) : (
-          <p className="text-base text-muted">{COPY.review.empty}</p>
-        )}
+        <ReviewSection
+          buyerId={b.id}
+          reviews={reviews.map((r) => {
+            const time = kst(r.createdAt); // "YYYY-MM-DD HH:mm"
+            return {
+              id: r.id,
+              status: r.status,
+              statusClass: statusClass(r.status),
+              memo: r.memo,
+              reviewer: r.reviewer,
+              time,
+              short: time.slice(5), // "MM-DD HH:mm"
+            };
+          })}
+        />
       </section>
 
       <Link href="/buyers" className="inline-flex min-h-11 items-center rounded-md border border-line px-4 text-accent">

@@ -18,6 +18,12 @@ export const COPY = {
     reviewerPlaceholder: "실명 대신 별명",
     saved: "기록했어요",
     empty: "아직 기록이 없어요. 첫 확인 내용을 남겨 보세요",
+    // 상세 쪽 기록 카드를 눌러 이어서 작성할 때
+    continuing: "이전 기록을 이어서 작성 중",
+    cancel: "취소",
+    // 메모 칸 앞머리 — {when}은 서버가 만든 "MM-DD HH:mm"
+    continuePrefix: (when: string) => `[이전 기록 ${when}]`,
+    continueCardLabel: (when: string) => `${when} 기록을 이어서 작성`,
   },
 
   // 서버 검사 문구(검사 순서는 actions.ts)
