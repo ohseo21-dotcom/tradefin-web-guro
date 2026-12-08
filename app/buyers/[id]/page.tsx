@@ -5,7 +5,11 @@ import { notFound } from "next/navigation";
 import GradeBadge from "@/components/GradeBadge";
 import PageHeader from "@/components/PageHeader";
 import { getBuyer } from "@/lib/buyers";
-import { int, pct, usd } from "@/lib/format";
+import ReviewForm from "@/components/ReviewForm";
+import { int, kst, pct, usd } from "@/lib/format";
+import { getReviews, statusClass } from "@/lib/reviews";
+
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -19,6 +23,7 @@ export default async function Page({ params }: Props) {
   const { id } = await params;
   const b = await getBuyer(id);
   if (!b) notFound();
+  const reviews = await getReviews(b.id);
 
   const cells: { label: string; value: ReactNode; num?: boolean }[] = [
     { label: "나라", value: b.countryKo },
@@ -66,6 +71,30 @@ export default async function Page({ params }: Props) {
           <p className="text-muted">표시할 신호가 없습니다.</p>
         )}
         <p className="text-sm text-muted">이 신호들은 확인해 볼 이유이지, 연체의 원인이라는 뜻은 아닙니다.</p>
+      </section>
+
+      <section aria-labelledby="reviews" className="space-y-3">
+        <h2 id="reviews" className="text-lg font-semibold text-ink">
+          확인 기록
+        </h2>
+        <ReviewForm buyerId={b.id} />
+        {reviews.length > 0 ? (
+          <ul className="space-y-2">
+            {reviews.map((r) => (
+              <li key={r.id} className="space-y-1 rounded-lg border border-line bg-bg p-3">
+                <span className={`inline-flex items-center rounded border px-1.5 text-sm font-semibold ${statusClass(r.status)}`}>
+                  {r.status}
+                </span>
+                <p className="whitespace-pre-line text-ink">{r.memo}</p>
+                <p className="num text-xs text-muted">
+                  {r.reviewer} · {kst(r.createdAt)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-muted">아직 확인 기록이 없습니다</p>
+        )}
       </section>
 
       <Link href="/buyers" className="inline-flex min-h-11 items-center rounded-md border border-line px-4 text-accent">
